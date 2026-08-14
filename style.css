@@ -1,0 +1,711 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0d1714;
+    --bg-soft: #12211c;
+    --panel: #172720;
+    --panel-hover: #1c3028;
+    --text: #edf2e9;
+    --muted: #a9b8ad;
+    --moss: #a7c96b;
+    --moss-bright: #c4e58a;
+    --line: rgba(205, 229, 175, 0.14);
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(circle at 15% 5%, rgba(133, 166, 89, 0.13), transparent 30rem),
+        radial-gradient(circle at 85% 35%, rgba(77, 122, 105, 0.11), transparent 30rem),
+        var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    background: rgba(13, 23, 20, 0.78);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(18px);
+}
+
+.nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(167, 201, 107, 0.4);
+    border-radius: 50%;
+    color: var(--moss-bright);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.nav-links a {
+    transition: color 180ms ease;
+}
+
+.nav-links a:hover {
+    color: var(--moss-bright);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px;
+    background: var(--text);
+}
+
+.hero {
+    min-height: 92vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    padding: 150px 0 100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: rgba(145, 187, 96, 0.09);
+    filter: blur(80px);
+    top: 10%;
+    right: 2%;
+}
+
+.eyebrow {
+    color: var(--moss-bright);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    line-height: 0.98;
+    font-weight: 600;
+}
+
+h1 {
+    max-width: 850px;
+    font-size: clamp(4rem, 9vw, 7.7rem);
+    letter-spacing: -0.045em;
+}
+
+h1 span {
+    color: var(--moss-bright);
+}
+
+.hero-text {
+    max-width: 650px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button.primary {
+    background: var(--moss);
+    color: #162014;
+}
+
+.button.primary:hover {
+    background: var(--moss-bright);
+}
+
+.button.secondary {
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.button.secondary:hover {
+    border-color: rgba(196, 229, 138, 0.45);
+}
+
+.section {
+    padding: 120px 0;
+    border-top: 1px solid var(--line);
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+h2 {
+    font-size: clamp(2.7rem, 5vw, 4.7rem);
+    letter-spacing: -0.035em;
+}
+
+.section-copy {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.section-copy p + p {
+    margin-top: 20px;
+}
+
+.projects-section {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 50px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    min-height: 420px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(23, 39, 32, 0.74);
+    box-shadow: var(--shadow);
+    transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(196, 229, 138, 0.28);
+    background: var(--panel-hover);
+}
+
+.project-icon {
+    font-size: 1.7rem;
+    color: var(--moss-bright);
+    margin-bottom: 30px;
+}
+
+.project-type {
+    color: var(--moss);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+}
+
+.project-card h3 {
+    font-size: 2.8rem;
+}
+
+.project-card > p:not(.project-type) {
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+.tags span,
+.project-status {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.project-card > a {
+    margin-top: 18px;
+    color: var(--moss-bright);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.project-status {
+    margin-top: 18px;
+}
+
+.studio-section {
+    padding-top: 100px;
+}
+
+.studio-card {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 70px;
+    padding: 60px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(167, 201, 107, 0.09), transparent 35%),
+        var(--panel);
+}
+
+.studio-card > p {
+    color: var(--muted);
+    align-self: end;
+    font-size: 1.05rem;
+}
+
+.contact-section {
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 760px;
+}
+
+.contact-content > p:not(.eyebrow) {
+    color: var(--muted);
+    margin: 22px auto 0;
+}
+
+.contact-links {
+    margin-top: 30px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+@media (max-width: 850px) {
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 20px;
+        right: 20px;
+        display: none;
+        flex-direction: column;
+        gap: 18px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(23, 39, 32, 0.97);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .two-column,
+    .studio-card {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: auto;
+    }
+
+    .studio-card {
+        padding: 36px;
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: min(100% - 28px, 1120px);
+    }
+
+    .hero {
+        min-height: 86vh;
+        padding-top: 125px;
+    }
+
+    h1 {
+        font-size: clamp(3.3rem, 17vw, 5rem);
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================================
+   Living Forest Frame
+   The foliage is intentionally part of the page itself.
+   JS updates --scroll-y to create a subtle parallax effect.
+   ========================================================= */
+
+body {
+    --scroll-y: 0px;
+    position: relative;
+}
+
+.forest-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.moss-wall {
+    position: absolute;
+    top: -4vh;
+    bottom: -4vh;
+    width: min(15vw, 180px);
+    min-width: 90px;
+    opacity: 0.96;
+    transition: transform 120ms linear;
+    will-change: transform;
+}
+
+.moss-wall-left {
+    left: 0;
+    transform: translate3d(calc(var(--scroll-y) * -0.035), 0, 0);
+}
+
+.moss-wall-right {
+    right: 0;
+    transform: translate3d(calc(var(--scroll-y) * 0.035), 0, 0) scaleX(-1);
+}
+
+.moss-wall::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 5% 4%, rgba(91, 133, 65, 0.92) 0 7%, transparent 19%),
+        radial-gradient(ellipse at 16% 18%, rgba(125, 166, 75, 0.78) 0 8%, transparent 20%),
+        radial-gradient(ellipse at 3% 37%, rgba(52, 91, 59, 0.88) 0 10%, transparent 24%),
+        radial-gradient(ellipse at 14% 56%, rgba(112, 151, 68, 0.76) 0 8%, transparent 21%),
+        radial-gradient(ellipse at 1% 77%, rgba(58, 101, 63, 0.9) 0 11%, transparent 25%),
+        radial-gradient(ellipse at 18% 94%, rgba(128, 169, 77, 0.72) 0 9%, transparent 23%);
+    filter: blur(0.2px);
+}
+
+.moss-wall::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(90deg, rgba(12, 31, 22, 0.82), transparent);
+}
+
+.branch {
+    position: absolute;
+    left: 13px;
+    width: 70%;
+    height: 34%;
+    border-left: 4px solid rgba(68, 105, 59, 0.78);
+    border-radius: 50%;
+}
+
+.branch-a {
+    top: 2%;
+    transform: rotate(-8deg);
+}
+
+.branch-b {
+    top: 61%;
+    height: 42%;
+    left: 29px;
+    transform: rotate(9deg);
+    border-left-width: 3px;
+}
+
+.fern {
+    position: absolute;
+    z-index: 2;
+    color: rgba(177, 215, 105, 0.95);
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4vw, 62px);
+    line-height: 1;
+    text-shadow:
+        0 2px 10px rgba(35, 71, 42, 0.9),
+        0 0 18px rgba(169, 207, 105, 0.2);
+    animation: leafSway 7s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.fern-a {
+    top: 10%;
+    left: 18px;
+    transform: rotate(-22deg);
+}
+
+.fern-b {
+    top: 43%;
+    left: 48px;
+    transform: rotate(23deg) scale(0.85);
+    animation-delay: -2s;
+}
+
+.fern-c {
+    top: 78%;
+    left: 8px;
+    transform: rotate(-8deg) scale(0.72);
+    animation-delay: -4s;
+}
+
+.moss-patch {
+    position: absolute;
+    z-index: 2;
+    width: 110px;
+    height: 58px;
+    border-radius: 62% 38% 52% 48%;
+    background:
+        radial-gradient(circle at 13% 63%, #719b49 0 10px, transparent 11px),
+        radial-gradient(circle at 29% 42%, #9fca63 0 13px, transparent 14px),
+        radial-gradient(circle at 48% 61%, #5c8548 0 15px, transparent 16px),
+        radial-gradient(circle at 68% 39%, #87b354 0 12px, transparent 13px),
+        radial-gradient(circle at 88% 60%, #4f7948 0 14px, transparent 15px);
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.22));
+    animation: mossBreathe 6s ease-in-out infinite;
+}
+
+.patch-a {
+    top: 4%;
+    left: -38px;
+}
+
+.patch-b {
+    top: 50%;
+    left: -44px;
+    transform: scale(1.15) rotate(7deg);
+    animation-delay: -2s;
+}
+
+.patch-c {
+    bottom: 1%;
+    left: -30px;
+    transform: scale(0.9) rotate(-8deg);
+    animation-delay: -4s;
+}
+
+.fireflies {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fireflies span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c4e58a;
+    box-shadow: 0 0 12px 3px rgba(196, 229, 138, 0.35);
+    animation: firefly 8s ease-in-out infinite;
+}
+
+.fireflies span:nth-child(1) { left: 7%; top: 22%; animation-delay: -1s; }
+.fireflies span:nth-child(2) { left: 13%; top: 67%; animation-delay: -5s; }
+.fireflies span:nth-child(3) { left: 22%; top: 44%; animation-delay: -3s; }
+.fireflies span:nth-child(4) { right: 7%; top: 28%; animation-delay: -6s; }
+.fireflies span:nth-child(5) { right: 14%; top: 62%; animation-delay: -2s; }
+.fireflies span:nth-child(6) { right: 23%; top: 78%; animation-delay: -4s; }
+.fireflies span:nth-child(7) { left: 9%; top: 88%; animation-delay: -7s; }
+
+@keyframes leafSway {
+    0%, 100% { margin-left: 0; }
+    50% { margin-left: 7px; }
+}
+
+@keyframes mossBreathe {
+    0%, 100% { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.22)); }
+    50% { filter: drop-shadow(0 8px 14px rgba(135, 179, 84, 0.18)); }
+}
+
+@keyframes firefly {
+    0%, 100% { opacity: 0.15; transform: translate(0, 0); }
+    25% { opacity: 0.9; transform: translate(8px, -16px); }
+    50% { opacity: 0.3; transform: translate(-4px, -30px); }
+    75% { opacity: 0.8; transform: translate(10px, -12px); }
+}
+
+/* Keep interactive/content layers above decoration. */
+.site-header,
+main,
+.site-footer {
+    z-index: 3;
+}
+
+@media (max-width: 850px) {
+    .moss-wall {
+        width: 75px;
+        min-width: 65px;
+        opacity: 0.72;
+    }
+
+    .moss-patch {
+        width: 75px;
+        height: 42px;
+    }
+
+    .fern {
+        font-size: 32px;
+    }
+
+    .fireflies {
+        opacity: 0.55;
+    }
+}
+
+@media (max-width: 560px) {
+    .moss-wall {
+        width: 43px;
+        min-width: 38px;
+        opacity: 0.48;
+    }
+
+    .moss-wall::after {
+        width: 65%;
+    }
+
+    .moss-patch {
+        width: 55px;
+        height: 30px;
+        left: -24px;
+    }
+
+    .fern {
+        font-size: 24px;
+    }
+
+    .branch {
+        border-left-width: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fern,
+    .moss-patch,
+    .fireflies span {
+        animation: none;
+    }
+
+    .moss-wall-left,
+    .moss-wall-right {
+        transform: none;
+    }
+}
